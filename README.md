@@ -8,6 +8,7 @@ ESP32-based soil monitoring system that collects multi-parameter soil sensor dat
 - **GPS Integration**: Location tracking with TinyGPS++ library
 - **Dual Connectivity**: Bluetooth Classic and WiFi HTTP server
 - **Local Web Interface**: Real-time data access via HTTP endpoints
+- **External Access**: Device registration system for remote connectivity
 - **SD Card Logging**: Data logging capabilities (when enabled)
 
 ## Hardware Configuration
@@ -34,6 +35,8 @@ ESP32-based soil monitoring system that collects multi-parameter soil sensor dat
 - **Static IP**: 192.168.100.99
 - **WiFi Network**: Configurable in source code
 - **HTTP Server**: Port 80
+- **External Access**: Requires router port forwarding (port 80)
+- **Device Registration**: Automatic registration with agrisonic.zunobotics.com
 
 ## API Endpoints
 
@@ -54,6 +57,45 @@ Returns latest sensor readings in JSON format.
 GET http://192.168.100.99/
 ```
 Web interface showing device status and current readings.
+
+## External Access Setup
+
+### Router Port Forwarding
+
+To enable external access, configure your router to forward port 80 to the ESP32:
+
+1. **Access Router Admin Panel**
+   - Open web browser to router IP (usually 192.168.1.1 or 192.168.100.1)
+   - Login with admin credentials
+
+2. **Configure Port Forwarding**
+   - Navigate to Port Forwarding / Virtual Server settings
+   - Create new rule:
+     - **External Port**: 80
+     - **Internal IP**: 192.168.100.99 (ESP32 static IP)
+     - **Internal Port**: 80
+     - **Protocol**: TCP
+   - Save configuration
+
+3. **Device Discovery**
+   - Device automatically registers with agrisonic.zunobotics.com
+   - Use device ID (format: `agriXXXXXX`) to connect from external networks
+   - Registration updates every 5 minutes
+
+### External Access URLs
+
+Once port forwarding is configured:
+```
+http://[your-public-ip]/status     # Device status
+http://[your-public-ip]/data       # Sensor data
+http://[your-public-ip]/           # Web dashboard
+```
+
+### Security Considerations
+
+- **Router Security**: Ensure router firmware is updated
+- **Network Monitoring**: Monitor for unauthorized access
+- **Firewall Rules**: Consider restricting access to specific IPs if needed
 
 ## Build Instructions
 
